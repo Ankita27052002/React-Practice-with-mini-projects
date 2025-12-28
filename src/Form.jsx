@@ -20,88 +20,132 @@ const Form = () => {
 
         saveData({
             ...values,
-            file: values.file.name,
+            file: values.file ? values.file.name : "",
         });
     };
 
     return (
-        <div>
-            <form onSubmit={handleSubmit}>
-                <label htmlFor="">Name</label>
-                <TextInput
-                    name="name"
-                    value={values.name}
-                    onChange={handleChange}
-                    placeholder="Name"
-                    error={errors.name}
-                />
+        <div className="min-h-screen flex items-center justify-center p-6 bg-gray-50">
+           <div className="w-full max-w-2xl bg-white p-8 rounded-lg shadow-md">
+             <h2 className="text-2xl font-semibold mb-6 text-center text-gray-800">Registration Form</h2>
+             <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="flex items-center gap-4">
+                    <label className="w-32 text-gray-700 font-medium">Name</label>
+                    <div className="flex-1">
+                        <TextInput
+                            name="name"
+                            value={values.name}
+                            onChange={handleChange}
+                            placeholder="Enter your name"
+                            error={errors.name}
+                        />
+                    </div>
+                </div>
 
-                <label htmlFor="">Email</label>
-                <TextInput
-                    type="email"
-                    name="email"
-                    value={values.email}
-                    onChange={handleChange}
-                    placeholder="Email"
-                    error={errors.email}
-                />
+                <div className="flex items-center gap-4">
+                    <label className="w-32 text-gray-700 font-medium">Email</label>
+                    <div className="flex-1">
+                        <TextInput
+                            type="email"
+                            name="email"
+                            value={values.email}
+                            onChange={handleChange}
+                            placeholder="Enter your email"
+                            error={errors.email}
+                        />
+                    </div>
+                </div>
 
-                <label htmlFor="">Password</label>
-                <TextInput
-                    type="password"
-                    name="password"
-                    value={values.password}
-                    onChange={handleChange}
-                    placeholder="Password"
-                    error={errors.password}
-                />
+                <div className="flex items-center gap-4">
+                    <label className="w-32 text-gray-700 font-medium">Password</label>
+                    <div className="flex-1">
+                        <TextInput
+                            type="password"
+                            name="password"
+                            value={values.password}
+                            onChange={handleChange}
+                            placeholder="Enter password"
+                            error={errors.password}
+                        />
+                    </div>
+                </div>
 
-                <label htmlFor="">Age</label>
-                <TextInput
-                    type="number"
-                    name="age"
-                    value={values.age}
-                    onChange={handleChange}
-                    placeholder="Age"
-                    error={errors.age}
-                />
+                <div className="flex items-center gap-4">
+                    <label className="w-32 text-gray-700 font-medium">Age</label>
+                    <div className="flex-1">
+                        <TextInput
+                            type="number"
+                            name="age"
+                            value={values.age}
+                            onChange={handleChange}
+                            placeholder="Enter your age"
+                            error={errors.age}
+                        />
+                    </div>
+                </div>
 
-                <label htmlFor="">Gender</label>
-                <RadioGroup
-                    name="gender"
-                    options={["Male","Female"]}
-                    onChange={handleChange}
-                    error={errors.gender}
-                />
+                <div className="flex items-center gap-4">
+                    <label className="w-32 text-gray-700 font-medium">Gender</label>
+                    <div className="flex-1">
+                        <RadioGroup
+                            name="gender"
+                            options={["Male","Female"]}
+                            onChange={handleChange}
+                            error={errors.gender}
+                        />
+                    </div>
+                </div>
 
-                <label htmlFor="">Country</label>
-                <SelectInput
-                    name="country"
-                    value={values.country}
-                    options={["India", "USA", "UK"]}
-                    onChange={handleChange}
-                    error={errors.country}
-                />
+                <div className="flex items-center gap-4">
+                    <label className="w-32 text-gray-700 font-medium">Country</label>
+                    <div className="flex-1">
+                        <SelectInput
+                            name="country"
+                            value={values.country}
+                            options={["India", "USA", "UK"]}
+                            onChange={handleChange}
+                            error={errors.country}
+                        />
+                    </div>
+                </div>
 
-                <label htmlFor="">Address</label>
-                <TextArea
-                    name="address"
-                    value={values.address}
-                    onChange={handleChange}
-                    placeholder="Address"
-                    error={errors.address}
-                />
+                <div className="flex items-start gap-4">
+                    <label className="w-32 text-gray-700 font-medium pt-2">Address</label>
+                    <div className="flex-1">
+                        <TextArea
+                            name="address"
+                            value={values.address}
+                            onChange={handleChange}
+                            placeholder="Enter your address"
+                            error={errors.address}
+                        />
+                    </div>
+                </div>
 
-                <label htmlFor="">Upload File</label>
-                <FileInput
-                    onChange={handleChange}
-                    error={errors.file}
-                />
+               <div className="flex items-center gap-4">
+                 <label className="w-32 text-gray-700 font-medium">Upload File</label>
+                    <div className="flex-1">
+                        <FileInput
+                            onChange={handleChange}
+                            error={errors.file}
+                            value={values.file}
+                        />
+                    </div>
+               </div>
 
-                <button type="submit">Submit</button>
+                <div className="flex justify-center pt-4">
+                    <button type="submit" className="px-8 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        Submit
+                    </button>
+                </div>
             </form>
 
-            {storedData && <SubmittedData data={storedData}/>}
+            {storedData && (
+                <div>
+                    <SubmittedData data={storedData} />
+                </div>
+            )}
+           </div>
         </div>
     );
 };

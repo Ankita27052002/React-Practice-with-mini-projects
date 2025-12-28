@@ -18,7 +18,7 @@ export const useFormState = () => {
         const {name, value, type, files} = e.target;
         setValues((prev) => ({
             ...prev,
-            [name]: type === file ? files[0] : value,
+            [name]: type === "file" ? files[0] : value,
         }));
     };
 
